@@ -87,18 +87,33 @@ h1{font-size:clamp(40px,5.6vw,68px);line-height:1.03;letter-spacing:-.035em;marg
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips span{padding:4px 9px;border-radius:7px;background:var(--dc-2);font-size:12px;font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.btns span{padding:6px 12px;border-radius:8px;background:#4e5058;color:#fff;font-size:12.5px;font-weight:600}
 .btns .p{background:#5865f2}.btns .v{background:#248046}.btns .r{background:#da373c}
-/* preuve sociale */
+/* preuve sociale : la banderole des serveurs (3.3) */
 .preuve{padding:26px 0 10px;text-align:center}
 .preuve p{color:var(--muted);font-size:15px}.preuve p b{color:var(--text);font-size:18px}
-.vt-rail{overflow:hidden;margin-top:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.vt-rail[hidden]{display:none}
-.vt-track{display:flex;gap:12px;width:max-content;animation:defile var(--duree,60s) linear infinite}
-.vt-rail:hover .vt-track{animation-play-state:paused}
-.vt{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:1px solid var(--line);border-radius:14px;background:var(--card);white-space:nowrap}
-.vt img,.vt .ini{width:34px;height:34px;border-radius:10px;flex:none}.vt .ini{display:grid;place-items:center;background:var(--grad);color:#221b10;font-weight:700;font-size:13px}
-.vt b{display:block;font-size:14px;text-align:left;max-width:200px;overflow:hidden;text-overflow:ellipsis}.vt small{display:block;color:var(--dim);font-size:12px;text-align:left}
+.vt-sec{position:relative;padding:70px 16px 40px;text-align:center}
+.vt-sec[hidden]{display:none}
+.vt-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 55%,rgba(255,157,27,.14),transparent 70%);pointer-events:none}
+.vt-sec h2{font-size:clamp(34px,5vw,58px);line-height:1.05;position:relative}
+.vt-sec .vt-sous{color:var(--muted);margin-top:10px;font-size:15px;position:relative}
+.vt-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;position:relative}
+.vt-pills span{padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;font-size:13px;color:var(--muted);background:rgba(127,127,127,.05)}
+.vt-scene{position:relative;margin:36px 0 0 calc(50% - 50vw);width:100vw;transform:perspective(1400px) rotateX(10deg) rotateZ(-3deg);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.vt-rangee{overflow:hidden;padding:9px 0}
+.vt-track{display:flex;gap:16px;width:max-content;animation:defile var(--duree,60s) linear infinite}
+.vt-rangee.inv .vt-track{animation-direction:reverse}
+.vt-scene:hover .vt-track{animation-play-state:paused}
+.vt{position:relative;display:flex;align-items:flex-end;gap:14px;width:270px;height:118px;padding:16px 18px;border:1px solid rgba(255,170,60,.16);border-radius:18px;background:#1a130b;overflow:hidden;white-space:nowrap;text-align:left;flex:none}
+.vt .flou{position:absolute;inset:-30%;width:160%;height:160%;object-fit:cover;filter:blur(38px) saturate(1.4);opacity:.32}
+.vt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,19,11,.15),rgba(26,19,11,.75))}
+.vt>img.ic,.vt .ini{position:relative;z-index:1;width:44px;height:44px;border-radius:13px;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.vt .ini{display:grid;place-items:center;background:var(--grad);color:#221b10;font-weight:700;font-size:15px}
+.vt div{position:relative;z-index:1;min-width:0}
+.vt b{display:block;font-size:16px;color:#f7f1e8;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.vt small{display:block;color:#c9b9a2;font-size:13px;margin-top:2px}.vt small i{font-style:normal;color:#ff9d1b}
+.vt-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px;position:relative}
 @keyframes defile{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.vt-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}}
+@media (max-width:640px){.vt{width:220px;height:100px}.vt-scene{transform:none}}
+@media (prefers-reduced-motion:reduce){.vt-track{animation:none}}
 /* sections numerotees */
 .sec{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center;padding:96px 0;border-top:1px solid var(--line)}
 .sec.inv .sec-txt{order:2}
@@ -210,7 +225,13 @@ header.open .nav-links{display:flex;flex-direction:column;position:absolute;top:
 </section>
 <section class="preuve">
   <p>Déjà sur <b id="nb-serveurs">plusieurs</b> serveurs<span id="nb-membres"></span></p>
-  <div class="vt-rail" id="vitrine" hidden><div class="vt-track" id="vt-track"></div></div>
+</section>
+<section class="vt-sec" id="vitrine" hidden>
+  <h2>Ils construisent avec <span class="serif grad">Wumi</span></h2>
+  <p class="vt-sous"><b id="vt-n">0</b> serveurs ont choisi d'apparaître ici.</p>
+  <div class="vt-pills"><span>🎴 Cartes &amp; niveaux</span><span>🎵 Musique</span><span>🛡️ Modération</span><span>📢 Alertes live</span></div>
+  <div class="vt-scene"><div class="vt-rangee"><div class="vt-track" id="vt-a"></div></div><div class="vt-rangee inv"><div class="vt-track" id="vt-b"></div></div></div>
+  <div class="vt-ctas"><a class="btn btn-p" href="https://discord.com/oauth2/authorize?client_id=1545770920185045084&amp;scope=bot%20applications.commands&amp;permissions=1426362592470">+ Ajouter Wumi à mon serveur</a><a class="btn btn-g" href="../commandes/?lang=fr">Afficher mon serveur ici : <code>/config</code> › Communauté</a></div>
 </section>
 <div id="fonctionnalites"></div>
 <section class="sec" id="jeux" style="--c:#ffa75a"><div class="sec-txt"><span class="num"><b>01</b>Jeux</span><h2>Ce soir, <span class="serif">on joue.</span></h2><p class="sub">Quiz musical, « Qui l'a choisie ? », vibe check et blind test : Wumi lance les titres dans le vocal, chacun répond depuis Discord et les scores filent au classement.</p><div class="puces"><span>Quiz musical</span><span>Qui l'a choisie ?</span><span>Vibe check</span><span>Blind test</span><span>Wumi Run</span><span>Mini-jeux</span></div></div><div><div class="dc"><div class="dc-top"><i>#</i>jeux</div><div class="dc-body"><div class="m"><div class="av w"><img src="../wumi-icone.svg" alt=""></div><div><div class="qui">Wumi<span class="app">APP</span><time>Aujourd'hui</time></div><div class="ct" style="--c:#f28a3c"><h4>🎵 Manche 3/10</h4><p>🎧 C&#39;est quoi, ce titre ?</p><div class="btns"><span>A · Get Lucky</span><span>B · Blinding Lights</span><span>D · Bad Guy</span></div></div></div></div><div class="m"><div class="av w"><img src="../wumi-icone.svg" alt=""></div><div><div class="qui">Wumi<span class="app">APP</span><time>Aujourd'hui</time></div><div class="ct" style="--c:#2fb6a5"><h4>🕵️ C&#39;était le choix de <span class="men">@Mika</span> !</h4><p>Bien vu : <span class="men">@Ana</span>, <span class="men">@Léo</span> (+1)</p><div class="sep"></div><p>🥇 <span class="men">@Ana</span> · <b>3</b><br>🥈 <span class="men">@Léo</span> · <b>2</b><br>🥉 <span class="men">@Mika</span> · <b>1</b></p></div></div></div></div></div></div></section>
@@ -259,12 +280,16 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
     var a=d&&d.actuel||{}; if(a.serveurs>0)document.getElementById('nb-serveurs').textContent=nf.format(a.serveurs); if(a.membres>0)document.getElementById('nb-membres').innerHTML=' · <b>'+nf.format(a.membres)+'</b> '+MOT;
   }).catch(function(){});
   fetch(API+'/vitrine',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
-    var l=d&&d.serveurs||[]; if(l.length<3)return;
+    var l=d&&d.serveurs||[]; if(!l.length)return;
     var c=new Intl.NumberFormat(LOC,{notation:'compact',maximumFractionDigits:1});
-    var h=l.map(function(s){var ini=esc((s.nom||'?').split(/\s+/).map(function(m){return m[0]||''}).join('').slice(0,2).toUpperCase());
-      var ico=s.icone?'<img src="'+esc(s.icone)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="ini">'+ini+'</span>';
-      return '<div class="vt">'+ico+'<div><b>'+esc(s.nom)+'</b><small>'+c.format(s.membres)+' '+MOT+'</small></div></div>'}).join('');
-    var t=document.getElementById('vt-track');t.innerHTML=h+h;t.style.setProperty('--duree',Math.max(30,l.length*5)+'s');
+    function carte(s){var ini=esc((s.nom||'?').split(/\s+/).map(function(m){return m[0]||''}).join('').slice(0,2).toUpperCase());
+      var ico=s.icone?'<img class="flou" src="'+esc(s.icone)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="ic" src="'+esc(s.icone)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="ini">'+ini+'</span>';
+      return '<div class="vt">'+ico+'<div><b>'+esc(s.nom)+'</b><small><i>●</i> '+c.format(s.membres)+' '+MOT+'</small></div></div>'}
+    // Deux rangees qui defilent en sens inverse ; on repete la liste pour remplir l'ecran.
+    var a=[],b=[];l.forEach(function(s,i){(i%2?b:a).push(s)});if(!b.length)b=a.slice();
+    function remplir(x){var o=x.slice();while(o.length<8)o=o.concat(x);return o.map(carte).join('')}
+    [['vt-a',a],['vt-b',b]].forEach(function(p){var t=document.getElementById(p[0]);var h=remplir(p[1]);t.innerHTML=h+h;t.style.setProperty('--duree',Math.max(40,p[1].length*9)+'s')});
+    document.getElementById('vt-n').textContent=nf.format(l.length);
     document.getElementById('vitrine').hidden=false;
   }).catch(function(){});
 })();
