@@ -75,7 +75,7 @@
   function entete(boite) {
     const l = langue();
     const T = TXT[l];
-    const onglets = [[T.fonc, `/fonctionnalites/?lang=${l}`, '/fonctionnalites/'], [l === 'fr' ? 'Cartes' : 'Cards', `/cartes/?lang=${l}`, '/cartes/'], [T.premium, `/premium/?lang=${l}`, '/premium/'], [T.docs, `/commandes/?lang=${l}`, '/commandes/'], [T.statut, '/statut/', '/statut/']];
+    const onglets = [[T.fonc, `/fonctionnalites/?lang=${l}`, '/fonctionnalites/'], [l === 'fr' ? 'Cartes' : 'Cards', `/cartes/?lang=${l}`, '/cartes/'], [l === 'fr' ? 'Serveurs' : 'Servers', `/serveurs/?lang=${l}`, '/serveurs/'], [T.premium, `/premium/?lang=${l}`, '/premium/'], [T.docs, `/commandes/?lang=${l}`, '/commandes/'], [T.statut, '/statut/', '/statut/']];
     boite.innerHTML = `<div class="sw-entete" role="banner"><div class="sw-wrap sw-nav" role="navigation">
       <a href="${T.accueil}" class="sw-logo"><img src="/wumi-icone.svg" alt=""><span>wumi<span class="sw-dot">.</span></span></a>
       <div class="sw-liens">${onglets.map(([n, h, p]) => `<a href="${h}"${ici.startsWith(p) ? ' class="on" aria-current="page"' : ''}>${esc(n)}</a>`).join('')}<a class="sw-seul-mobile" href="/dashboard/">Dashboard</a></div>

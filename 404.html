@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 404</title>
+<script>
+/* wumi.fr/s/<lien-perso> : la fiche d'un serveur de l'annuaire. */
+(function () {
+  var m = location.pathname.match(/^\/s\/([a-z0-9-]{3,32})\/?$/i);
+  if (m) location.replace('/serveurs/profil/?s=' + m[1].toLowerCase() + location.search.replace(/^\?/, '&'));
+})();
+</script>
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3">
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#110e0a;color:#f7f1e8;font:16px/1.6 Inter,system-ui,sans-serif;text-align:center;padding:24px}
+h1{font-size:64px;margin:0;color:#ff9d1b}
+a{display:inline-block;margin-top:18px;padding:11px 16px;border-radius:12px;background:#ff9d1b;color:#221b10;font-weight:700;text-decoration:none}
+p{color:#b9ab98}
+</style>
+</head>
+<body>
+<main><h1>404</h1><p>Cette page n'existe pas · This page doesn't exist</p><a href="/">wumi.fr</a></main>
+</body>
+</html>
