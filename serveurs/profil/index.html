@@ -139,6 +139,24 @@ footer a{color:var(--muted)}
 .sig{display:grid;gap:8px;margin-top:10px}
 .sig select,.sig textarea{font:15px Inter,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--text)}
 .etat{color:var(--dim);padding:80px 0;text-align:center}
+.prb{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:linear-gradient(120deg,#ffd36b,#ff9d1b);color:#2a1a04;vertical-align:middle;margin-left:8px;letter-spacing:.02em}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.gal button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .25s}
+.gal button:hover img{transform:scale(1.04)}
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.vid iframe,.vid button{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid button{cursor:pointer;background:#000 center/cover;display:grid;place-items:center}
+.vid button span{width:68px;height:48px;border-radius:14px;background:rgba(255,0,0,.9);display:grid;place-items:center;color:#fff;font-size:22px}
+.liens{display:grid;gap:8px}
+.liens a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);font-weight:600;font-size:14px}
+.liens a:hover{border-color:var(--acc,#ff9d1b)}
+.staff{display:grid;gap:8px}
+.staff div{display:flex;gap:10px;align-items:center}
+.staff img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--line)}
+.staff b{font-size:14px;display:block}.staff span{font-size:12.5px;color:var(--dim)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.86);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;border-radius:12px}
 @media (max-width:900px){.pg{grid-template-columns:1fr}}
 @media (max-width:600px){.ph{grid-template-columns:1fr;padding:0}.ico{width:88px;height:88px}}
 </style>
@@ -155,8 +173,8 @@ footer a{color:var(--muted)}
 <script src="/assets/annuaire.js"></script>
 <script>
 const T = {
-  fr: { charge: 'Chargement du serveur…', introuvable: "Ce serveur n'est pas (ou plus) dans l'annuaire.", retour: "← Retour à l'annuaire", rejoindre: 'Rejoindre le serveur', signaler: 'Signaler', membres: 'membres', enligne: 'en ligne', semaine: 'messages cette semaine', cree: 'créé en', activite: 'Activité des 7 derniers jours', mesure: 'Mesurée par Wumi', bumps: (n) => n + ' bump' + (n > 1 ? 's' : '') + ' ce mois', dernier: 'Dernier bump', similaires: 'Serveurs similaires', pasdesc: "Ce serveur n'a pas encore écrit de description longue.", motifs: { contenu: 'Contenu choquant ou haineux', arnaque: 'Arnaque ou phishing', nsfw: 'Contenu adulte', faux: 'Fausse fiche / usurpation', autre: 'Autre' }, details: 'Détails (facultatif)', envoyer: 'Envoyer le signalement', merci: "Merci, l'équipe de Wumi va regarder.", trop: 'Trop de signalements, réessaie plus tard.', jours: ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'] },
-  en: { charge: 'Loading server…', introuvable: "This server isn't (or is no longer) in the directory.", retour: '← Back to the directory', rejoindre: 'Join the server', signaler: 'Report', membres: 'members', enligne: 'online', semaine: 'messages this week', cree: 'created in', activite: 'Activity over the last 7 days', mesure: 'Measured by Wumi', bumps: (n) => n + ' bump' + (n > 1 ? 's' : '') + ' this month', dernier: 'Last bump', similaires: 'Similar servers', pasdesc: "This server hasn't written a long description yet.", motifs: { contenu: 'Shocking or hateful content', arnaque: 'Scam or phishing', nsfw: 'Adult content', faux: 'Fake page / impersonation', autre: 'Other' }, details: 'Details (optional)', envoyer: 'Send report', merci: 'Thanks, the Wumi team will take a look.', trop: 'Too many reports, try again later.', jours: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
+  fr: { charge: 'Chargement du serveur…', introuvable: "Ce serveur n'est pas (ou plus) dans l'annuaire.", retour: "← Retour à l'annuaire", rejoindre: 'Rejoindre le serveur', signaler: 'Signaler', membres: 'membres', enligne: 'en ligne', semaine: 'messages cette semaine', cree: 'créé en', activite: 'Activité des 7 derniers jours', mesure: 'Mesurée par Wumi', bumps: (n) => n + ' bump' + (n > 1 ? 's' : '') + ' ce mois', dernier: 'Dernier bump', similaires: 'Serveurs similaires', galerie: 'Galerie', video: 'Vidéo', liens: 'Liens', staff: 'Le staff', lecture: 'Lire la vidéo', pasdesc: "Ce serveur n'a pas encore écrit de description longue.", motifs: { contenu: 'Contenu choquant ou haineux', arnaque: 'Arnaque ou phishing', nsfw: 'Contenu adulte', faux: 'Fausse fiche / usurpation', autre: 'Autre' }, details: 'Détails (facultatif)', envoyer: 'Envoyer le signalement', merci: "Merci, l'équipe de Wumi va regarder.", trop: 'Trop de signalements, réessaie plus tard.', jours: ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'] },
+  en: { charge: 'Loading server…', introuvable: "This server isn't (or is no longer) in the directory.", retour: '← Back to the directory', rejoindre: 'Join the server', signaler: 'Report', membres: 'members', enligne: 'online', semaine: 'messages this week', cree: 'created in', activite: 'Activity over the last 7 days', mesure: 'Measured by Wumi', bumps: (n) => n + ' bump' + (n > 1 ? 's' : '') + ' this month', dernier: 'Last bump', similaires: 'Similar servers', galerie: 'Gallery', video: 'Video', liens: 'Links', staff: 'The staff', lecture: 'Play the video', pasdesc: "This server hasn't written a long description yet.", motifs: { contenu: 'Shocking or hateful content', arnaque: 'Scam or phishing', nsfw: 'Adult content', faux: 'Fake page / impersonation', autre: 'Other' }, details: 'Details (optional)', envoyer: 'Send report', merci: 'Thanks, the Wumi team will take a look.', trop: 'Too many reports, try again later.', jours: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
 };
 let langue = langueSite();
 let P = null;
@@ -196,7 +214,7 @@ function cadreDescription(md) {
   if (!md || !md.trim()) { boite.innerHTML = '<p class="vide">' + esc(T[langue].pasdesc) + '</p>'; return; }
   const clair = document.documentElement.dataset.theme === 'light';
   const base = '<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><style>'
-    + ':root{color-scheme:' + (clair ? 'light' : 'dark') + '}html,body{margin:0;background:transparent;color:' + (clair ? '#6b5a45' : '#b9ab98') + ';font:15px/1.6 Inter,system-ui,sans-serif;overflow:hidden;overflow-wrap:anywhere}'
+    + 'html,body{margin:0;background:transparent;color:' + (clair ? '#6b5a45' : '#b9ab98') + ';font:15px/1.6 Inter,system-ui,sans-serif;overflow:hidden;overflow-wrap:anywhere}'
     + 'h1,h2,h3,h4,strong,b{color:' + (clair ? '#221b10' : '#f7f1e8') + '}h1,h2{font-size:22px;margin:6px 0 10px}h3,h4{font-size:17px;margin:16px 0 6px}'
     + 'a{color:' + (clair ? '#b35c00' : '#ff9d1b') + '}img{max-width:100%;height:auto;border-radius:10px}'
     + 'blockquote{border-left:3px solid #ff9d1b;margin:12px 0;padding:6px 14px;background:rgba(255,157,27,.1);border-radius:0 10px 10px 0}'
@@ -221,6 +239,37 @@ function cadreDescription(md) {
   boite.appendChild(f);
 }
 
+const RES = { site: '🌐', youtube: '▶️', twitch: '🟣', tiktok: '🎵', instagram: '📷', x: '✖️', kick: '🟢', github: '🐙', reddit: '👽' };
+const RES_N = { site: { fr: 'Site web', en: 'Website' }, youtube: 'YouTube', twitch: 'Twitch', tiktok: 'TikTok', instagram: 'Instagram', x: 'X', kick: 'Kick', github: 'GitHub', reddit: 'Reddit' };
+const imgPerso = (n) => API_ANNUAIRE + '/img/' + encodeURIComponent(n);
+/** 3.8 : la page Premium (couleur, fond) : appliquee sur toute la page. */
+function appliquerPerso(pe) {
+  let st = document.getElementById('perso-css');
+  if (!st) { st = document.createElement('style'); st.id = 'perso-css'; document.head.appendChild(st); }
+  if (!pe) { st.textContent = ''; return; }
+  const clair = document.documentElement.dataset.theme === 'light';
+  let css = '';
+  const a = /^#[0-9a-f]{6}$/i.test(pe.accent || '') ? pe.accent : null;
+  if (a) {
+    const n = parseInt(a.slice(1), 16); const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    css += '.prof{--acc:' + a + '}.prof .btn-p{background:' + a + ';color:' + (lum > 0.6 ? '#1b150c' : '#fff') + '!important}.prof .vanity,.prof .desc a{color:' + a + '}.prof .chart i,.prof .flam i.f{background:' + a + '}';
+  }
+  const voile = clair ? 'rgba(251,247,241,.86),rgba(251,247,241,.94)' : 'rgba(17,14,10,.8),rgba(17,14,10,.93)';
+  if (pe.fond && pe.fond.type === 'image' && pe.fond.image) css += 'html,body{background:linear-gradient(' + voile + '),url("' + imgPerso(pe.fond.image) + '") center/cover!important;background-attachment:fixed!important}';
+  else if (pe.fond && pe.fond.type === 'degrade' && /^#[0-9a-f]{6}$/i.test(pe.fond.c1) && /^#[0-9a-f]{6}$/i.test(pe.fond.c2)) css += 'html,body{background:' + (clair ? 'linear-gradient(rgba(251,247,241,.78),rgba(251,247,241,.78)),' : '') + 'linear-gradient(160deg,' + pe.fond.c1 + ',' + pe.fond.c2 + ')!important;background-attachment:fixed!important}html{background-color:' + pe.fond.c2 + '!important}';
+  if (pe.fond) css += '.box{background:' + (clair ? 'rgba(255,255,255,.82)' : 'rgba(30,25,18,.78)') + ';backdrop-filter:blur(6px)}';
+  st.textContent = css;
+}
+function blocsPerso(pe, t) {
+  if (!pe) return { centre: '', cote: '' };
+  let centre = '';
+  if (pe.video && /^[\w-]{11}$/.test(pe.video)) centre += '<div class="box"><h4 style="margin-bottom:10px">' + esc(t.video) + '</h4><div class="vid"><button type="button" data-video="' + pe.video + '" aria-label="' + esc(t.lecture) + '" style="background-image:url(&quot;https://i.ytimg.com/vi/' + pe.video + '/hqdefault.jpg&quot;)"><span>▶</span></button></div></div>';
+  if (pe.galerie && pe.galerie.length) centre += '<div class="box"><h4 style="margin-bottom:10px">' + esc(t.galerie) + '</h4><div class="gal">' + pe.galerie.map((n) => '<button type="button" data-zoom="' + esc(imgPerso(n)) + '"><img src="' + esc(imgPerso(n)) + '" alt="" loading="lazy"></button>').join('') + '</div></div>';
+  let cote = '';
+  if (pe.liens && pe.liens.length) cote += '<div class="box"><h4 style="margin-bottom:10px">' + esc(t.liens) + '</h4><div class="liens">' + pe.liens.filter((l) => /^https:\/\//i.test(l.url)).map((l) => { const nm = RES_N[l.type]; return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener nofollow ugc"><span>' + (RES[l.type] || '🔗') + '</span>' + esc(l.nom || (nm && nm[langue]) || nm || l.type) + '</a>'; }).join('') + '</div></div>';
+  if (pe.staff && pe.staff.membres && pe.staff.membres.length) cote += '<div class="box"><h4 style="margin-bottom:10px">' + esc(t.staff) + '</h4><div class="staff">' + pe.staff.membres.map((m) => '<div><img src="' + esc(m.avatar) + '" alt="" loading="lazy"><div><b>' + esc(m.nom) + '</b>' + (m.role ? '<span>' + esc(m.role) + '</span>' : '') + '</div></div>').join('') + '</div></div>';
+  return { centre, cote };
+}
 function rendre() {
   const t = T[langue];
   document.documentElement.lang = langue;
@@ -231,28 +280,37 @@ function rendre() {
   const msgs = semaine.reduce((s, j) => s + j.messages, 0);
   const max = Math.max(1, ...semaine.map((j) => j.messages + j.vocal / 5));
   const annee = new Date(P.creation).getFullYear();
+  const BP = blocsPerso(P.perso, t);
+  appliquerPerso(P.perso);
   const lienTag = (x) => '/serveurs/?tag=' + encodeURIComponent(x) + '&lang=' + langue;
   $('page').innerHTML =
     '<p style="padding:14px 0 10px"><a href="/serveurs/?lang=' + langue + '" style="color:var(--muted);font-size:14px">' + esc(t.retour) + '</a></p>'
     + '<div class="ban" id="ban"></div>'
-    + '<div class="ph">' + icone(P, 108) + '<div><h1>' + esc(P.nom) + '</h1><div class="vanity">wumi.fr/s/' + esc(P.slug) + '</div><div class="tags">' + P.tags.map((x) => '<a href="' + lienTag(x) + '">' + esc(TAGS_L[langue][x] || x) + '</a>').join('') + '<a>' + esc(LANGUES_L[langue][P.langue] || P.langue) + '</a></div></div>'
+    + '<div class="ph">' + icone(P, 108) + '<div><h1>' + esc(P.nom) + (P.premium ? '<span class="prb">⭐ Premium</span>' : '') + '</h1><div class="vanity">wumi.fr/s/' + esc(P.slug) + '</div><div class="tags">' + P.tags.map((x) => '<a href="' + lienTag(x) + '">' + esc(TAGS_L[langue][x] || x) + '</a>').join('') + '<a>' + esc(LANGUES_L[langue][P.langue] || P.langue) + '</a></div></div>'
     + '<div class="acts">' + (P.invite ? '<a class="btn-p" id="b-rej" href="' + esc(P.invite) + '" target="_blank" rel="noopener">' + esc(t.rejoindre) + '</a>' : '') + '<button class="btn-g" id="b-sig">' + esc(t.signaler) + '</button></div></div>'
     + '<div class="pg"><div style="display:grid;gap:16px;align-content:start">'
     + '<div class="box stats"><div class="st"><b>' + nb(P.membres, langue) + '</b><span>' + t.membres + '</span></div>'
     + (P.enligne != null ? '<div class="st"><b style="color:#2fbf71">' + nb(P.enligne, langue) + '</b><span>' + t.enligne + '</span></div>' : '')
     + '<div class="st"><b>' + nb(msgs, langue) + '</b><span>' + t.semaine + '</span></div><div class="st"><b>' + annee + '</b><span>' + t.cree + '</span></div></div>'
-    + '<div class="box"><p style="font-size:17px;color:var(--text);margin-bottom:10px"><b>' + esc(P.court) + '</b></p><div class="desc" id="desc"></div></div></div>'
+    + '<div class="box"><p style="font-size:17px;color:var(--text);margin-bottom:10px"><b>' + esc(P.court) + '</b></p><div class="desc" id="desc"></div></div>' + BP.centre + '</div>'
     + '<aside class="aside"><div class="box"><h4>' + esc(t.activite) + '</h4><p>' + flammes(P.activite) + esc(ACT_L[langue][P.activite] || '') + '</p><div class="chart">'
     + semaine.map((j) => { const v = (j.messages + j.vocal / 5) / max * 100; const d = new Date(j.jour + 'T12:00:00'); return '<div><i style="height:' + Math.max(2, v).toFixed(1) + '%;opacity:' + (v >= 99 ? 1 : 0.55) + '"></i><small>' + t.jours[d.getDay()] + '</small></div>'; }).join('')
     + '</div><p style="font-size:13px;color:var(--dim);margin-top:8px">' + esc(t.mesure) + '</p></div>'
+    + BP.cote
     + '<div class="box"><h4>' + esc(t.dernier) + '</h4><p>' + esc(ilya(P.dernier_bump, langue)) + ' · ' + esc(t.bumps(P.bumps_mois || 0)) + '</p></div>'
     + (P.similaires && P.similaires.length ? '<div class="box"><h4>' + esc(t.similaires) + '</h4>' + P.similaires.map((s) => '<a class="mini" href="/s/' + encodeURIComponent(s.slug) + '">' + icone(s, 42) + '<div><b>' + esc(s.nom) + '</b><span>' + nb(s.membres, langue) + ' ' + t.membres + ' · ' + esc(ACT_L[langue][s.activite] || '') + '</span></div></a>').join('') + '</div>' : '')
     + '<div class="box" id="box-sig" hidden><h4>' + esc(t.signaler) + '</h4><form class="sig" id="f-sig"><select id="motif">' + Object.entries(t.motifs).map(([k, v]) => '<option value="' + k + '">' + esc(v) + '</option>').join('') + '</select><textarea id="details" rows="3" maxlength="500" placeholder="' + esc(t.details) + '"></textarea><button class="btn-g" type="submit">' + esc(t.envoyer) + '</button><p id="sig-msg" style="font-size:13px"></p></form></div>'
     + '</aside></div>';
   cadreDescription(P.long);
-  if (P.banniere) { const b = $('ban'); b.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.25)),url("' + P.banniere.replace(/["\\]/g, '') + '")'; }
+  const banP = P.perso && P.perso.banniere ? imgPerso(P.perso.banniere) : null;
+  if (banP || P.banniere) { const b = $('ban'); P.banniere = banP || P.banniere; b.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.25)),url("' + P.banniere.replace(/["\\]/g, '') + '")'; }
 }
 document.addEventListener('click', (e) => {
+  const vb = e.target.closest('[data-video]');
+  if (vb) { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + vb.dataset.video + '?autoplay=1&rel=0'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'YouTube'; vb.replaceWith(f); return; }
+  const zb = e.target.closest('[data-zoom]');
+  if (zb) { const lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = '<img src="' + esc(zb.dataset.zoom) + '" alt="">'; lb.onclick = () => lb.remove(); document.body.appendChild(lb); return; }
+  if (e.target.closest('.lb')) return;
   if (e.target.id === 'b-rej') { try { fetch(API_ANNUAIRE + '/' + encodeURIComponent(slug) + '/clic', { method: 'POST', keepalive: true }); } catch (er) {} return; }
   if (e.target.id === 'b-sig') { const b = $('box-sig'); b.hidden = !b.hidden; if (!b.hidden) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   const b = e.target.closest('[data-lang]');

@@ -131,6 +131,18 @@ footer a{color:var(--muted)}
 .flam i.f{background:#ff9d1b}
 .act small{font-size:12px;color:var(--dim);white-space:nowrap}
 .etat{color:var(--dim);padding:40px 0;text-align:center}
+.badge.pr{background:linear-gradient(120deg,#ffd36b,#ff9d1b);color:#2a1a04}
+.srv.pr{border-color:rgba(255,190,80,.35);background:radial-gradient(400px 120px at 0% 0%,rgba(255,190,80,.1),transparent 70%),var(--card)}
+.une{margin-bottom:22px}
+.une h2{font-size:19px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.une-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.une a{display:grid;gap:8px;border-radius:18px;border:1px solid rgba(255,190,80,.45);background:var(--card);overflow:hidden;color:inherit;transition:transform .2s}
+.une a:hover{transform:translateY(-2px)}
+.une .bn{height:86px;background:linear-gradient(135deg,#2a1a52,#6a3df0 55%,#ff9d1b) center/cover}
+.une .cp{display:flex;gap:10px;align-items:center;padding:0 14px;margin-top:-30px}
+.une .cp .ico{width:54px;height:54px;border-radius:15px;border:3px solid var(--card);font-size:18px}
+.une b{font-size:15.5px;display:block;margin-top:24px}
+.une p{color:var(--muted);font-size:13.5px;padding:0 14px 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cta-a{margin:0 0 60px;padding:26px;border-radius:22px;border:1px solid var(--line-2);background:radial-gradient(500px 220px at 15% 0%,rgba(255,157,27,.16),transparent 70%),var(--card);display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta-a h3{font-size:21px;letter-spacing:-.02em;margin:0}
 .cta-a p{color:var(--muted);font-size:15px;margin-top:4px}
@@ -160,6 +172,7 @@ footer a{color:var(--muted)}
       <div><h4 id="t-activite"></h4><div id="f-act"></div></div>
     </aside>
     <div>
+      <div class="une" id="une" hidden></div>
       <div class="bar"><h2 id="count"></h2><div class="seg" id="tri"></div></div>
       <div class="list" id="list"><p class="etat" id="etat"></p></div>
     </div>
@@ -170,8 +183,8 @@ footer a{color:var(--muted)}
 <script src="/assets/annuaire.js"></script>
 <script>
 const T = {
-  fr: { eyebrow: 'Annuaire Wumi', titre: 'Trouve ton prochain <span class="serif grad">serveur.</span>', lead: "Des serveurs Discord classés par dernier bump. Le niveau d'activité vient des vrais chiffres de Wumi : tu vois tout de suite qui est vivant.", ph: 'Rechercher : gaming, RP, entraide, anime…', chercher: 'Rechercher', ajouter: '+ Ajouter mon serveur', tous: 'Tous', langue: 'Langue', taille: 'Taille', activite: 'Activité Wumi', tailles: ['Moins de 100', '100 à 1 000', 'Plus de 1 000'], acts: ['Très actif', 'Actif', 'Calme'], tri: ['Derniers bumps', 'Plus actifs', 'Nouveaux'], n: (n) => n + ' serveur' + (n > 1 ? 's' : ''), membres: 'membres', enligne: 'en ligne', bump: 'bumpé', recent: 'Bumpé récemment', charge: 'Chargement des serveurs…', erreur: "L'annuaire ne répond pas pour le moment. Réessaie dans un instant.", vide: 'Aucun serveur ne correspond à ta recherche.', cta: 'Ajoute ton serveur', cta2: 'Ajoute Wumi, puis <code>/annuaire configurer</code>. Tes membres le font remonter avec <code>/bump</code> et gagnent des pièces.', btn: 'Ajouter Wumi' },
-  en: { eyebrow: 'Wumi directory', titre: 'Find your next <span class="serif grad">server.</span>', lead: "Discord servers ranked by last bump. The activity level comes from Wumi's real numbers: you see right away who's alive.", ph: 'Search: gaming, roleplay, help, anime…', chercher: 'Search', ajouter: '+ Add my server', tous: 'All', langue: 'Language', taille: 'Size', activite: 'Wumi activity', tailles: ['Under 100', '100 to 1,000', 'Over 1,000'], acts: ['Very active', 'Active', 'Quiet'], tri: ['Latest bumps', 'Most active', 'New'], n: (n) => n + ' server' + (n > 1 ? 's' : ''), membres: 'members', enligne: 'online', bump: 'bumped', recent: 'Recently bumped', charge: 'Loading servers…', erreur: "The directory isn't responding right now. Try again in a moment.", vide: 'No server matches your search.', cta: 'Add your server', cta2: 'Add Wumi, then <code>/directory setup</code>. Your members push it up with <code>/bump</code> and earn coins.', btn: 'Add Wumi' },
+  fr: { eyebrow: 'Annuaire Wumi', titre: 'Trouve ton prochain <span class="serif grad">serveur.</span>', lead: "Des serveurs Discord classés par dernier bump. Le niveau d'activité vient des vrais chiffres de Wumi : tu vois tout de suite qui est vivant.", ph: 'Rechercher : gaming, RP, entraide, anime…', chercher: 'Rechercher', ajouter: '+ Ajouter mon serveur', tous: 'Tous', langue: 'Langue', taille: 'Taille', activite: 'Activité Wumi', tailles: ['Moins de 100', '100 à 1 000', 'Plus de 1 000'], acts: ['Très actif', 'Actif', 'Calme'], tri: ['Derniers bumps', 'Plus actifs', 'Nouveaux'], n: (n) => n + ' serveur' + (n > 1 ? 's' : ''), membres: 'membres', enligne: 'en ligne', bump: 'bumpé', recent: 'Bumpé récemment', une: 'À la une', premium: 'Premium', charge: 'Chargement des serveurs…', erreur: "L'annuaire ne répond pas pour le moment. Réessaie dans un instant.", vide: 'Aucun serveur ne correspond à ta recherche.', cta: 'Ajoute ton serveur', cta2: 'Ajoute Wumi, puis <code>/annuaire configurer</code>. Tes membres le font remonter avec <code>/bump</code> et gagnent des pièces.', btn: 'Ajouter Wumi' },
+  en: { eyebrow: 'Wumi directory', titre: 'Find your next <span class="serif grad">server.</span>', lead: "Discord servers ranked by last bump. The activity level comes from Wumi's real numbers: you see right away who's alive.", ph: 'Search: gaming, roleplay, help, anime…', chercher: 'Search', ajouter: '+ Add my server', tous: 'All', langue: 'Language', taille: 'Size', activite: 'Wumi activity', tailles: ['Under 100', '100 to 1,000', 'Over 1,000'], acts: ['Very active', 'Active', 'Quiet'], tri: ['Latest bumps', 'Most active', 'New'], n: (n) => n + ' server' + (n > 1 ? 's' : ''), membres: 'members', enligne: 'online', bump: 'bumped', recent: 'Recently bumped', une: 'Featured', premium: 'Premium', charge: 'Loading servers…', erreur: "The directory isn't responding right now. Try again in a moment.", vide: 'No server matches your search.', cta: 'Add your server', cta2: 'Add Wumi, then <code>/directory setup</code>. Your members push it up with <code>/bump</code> and earn coins.', btn: 'Add Wumi' },
 };
 let langue = langueSite();
 let D = null; let tag = null; let tri = 0;
@@ -211,9 +224,13 @@ function liste() {
   r = r.slice().sort(tri === 1 ? (a, b) => b.activite - a.activite || b.membres - a.membres : tri === 2 ? (a, b) => (b.publie_le || 0) - (a.publie_le || 0) : (a, b) => b.dernier_bump - a.dernier_bump);
   $('count').textContent = t.n(r.length);
   const lien = (s) => '/s/' + encodeURIComponent(s.slug);
+  // « A la une » : les serveurs Premium bumpes ces 48 dernieres heures (3 max).
+  const une = r.filter((s) => s.premium && Date.now() - s.dernier_bump < 48 * 3600000).sort((a, b) => b.dernier_bump - a.dernier_bump).slice(0, 3);
+  $('une').hidden = !une.length;
+  $('une').innerHTML = une.length ? '<h2>⭐ ' + esc(t.une) + '</h2><div class="une-g">' + une.map((s) => '<a href="' + lien(s) + '"><div class="bn"' + (s.banniere_perso ? ' style="background-image:url(&quot;' + esc(API_ANNUAIRE + '/img/' + s.banniere_perso) + '&quot;)"' : '') + '></div><div class="cp">' + icone(s, 54) + '<b>' + esc(s.nom) + '</b></div><p>' + esc(s.court) + '</p></a>').join('') + '</div>' : '';
   $('list').innerHTML = r.map((s) => {
     const recent = Date.now() - s.dernier_bump < 20 * 60000;
-    return '<a class="srv" href="' + lien(s) + '">' + icone(s, 64) + '<div><h3>' + esc(s.nom) + (recent ? '<span class="badge">' + esc(t.recent) + '</span>' : '') + '</h3><p>' + esc(s.court) + '</p><div class="meta"><span>👥 ' + nb(s.membres, langue) + ' ' + t.membres + '</span>' + (s.enligne != null ? '<span class="on">● ' + nb(s.enligne, langue) + ' ' + t.enligne + '</span>' : '') + '<span class="tags">' + s.tags.map((x) => '<span>' + esc(TAGS_L[langue][x] || x) + '</span>').join('') + '</span></div></div><div class="act">' + flammes(s.activite) + '<small>' + esc(ACT_L[langue][s.activite] || '') + ' · ' + esc(t.bump) + ' ' + esc(ilya(s.dernier_bump, langue)) + '</small></div></a>';
+    return '<a class="srv' + (s.premium ? ' pr' : '') + '" href="' + lien(s) + '">' + icone(s, 64) + '<div><h3>' + esc(s.nom) + (s.premium ? '<span class="badge pr">⭐ ' + esc(t.premium) + '</span>' : '') + (recent ? '<span class="badge">' + esc(t.recent) + '</span>' : '') + '</h3><p>' + esc(s.court) + '</p><div class="meta"><span>👥 ' + nb(s.membres, langue) + ' ' + t.membres + '</span>' + (s.enligne != null ? '<span class="on">● ' + nb(s.enligne, langue) + ' ' + t.enligne + '</span>' : '') + '<span class="tags">' + s.tags.map((x) => '<span>' + esc(TAGS_L[langue][x] || x) + '</span>').join('') + '</span></div></div><div class="act">' + flammes(s.activite) + '<small>' + esc(ACT_L[langue][s.activite] || '') + ' · ' + esc(t.bump) + ' ' + esc(ilya(s.dernier_bump, langue)) + '</small></div></a>';
   }).join('') || '<p class="etat">' + esc(t.vide) + '</p>';
 }
 document.addEventListener('input', (e) => { if (e.target.id === 'q') liste(); });
