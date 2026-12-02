@@ -163,21 +163,62 @@ let P = null;
 const $ = (id) => document.getElementById(id);
 const slug = (() => { try { return (new URLSearchParams(location.search).get('s') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32); } catch (e) { return ''; } })();
 
-/* Markdown -> HTML nettoye : pas de script, pas de style, pas de formulaire, liens en nouvel onglet. */
-function descriptionHtml(md) {
-  if (!md || !md.trim()) return '<p class="vide">' + esc(T[langue].pasdesc) + '</p>';
+/*
+ * La description longue, comme sur top.gg : Markdown ET HTML/CSS.
+ * 1. marked la met en forme, DOMPurify retire scripts, formulaires, cadres,
+ *    gestionnaires d'evenements et liens javascript: ;
+ * 2. le resultat est affiche dans une IFRAME SANDBOX sans droit d'executer
+ *    du script : son CSS ne peut ni deborder sur la page ni la recouvrir.
+ */
+function descriptionPropre(md) {
   if (!window.marked || !window.DOMPurify) return '<p>' + esc(md).replace(/\n/g, '<br>') + '</p>';
   DOMPurify.removeAllHooks();
   DOMPurify.addHook('afterSanitizeAttributes', (n) => {
     if (n.tagName === 'A') { n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener nofollow ugc'); }
     if (n.tagName === 'IMG' && !/^https:\/\//i.test(n.getAttribute('src') || '')) n.remove();
+    // pas d'element fixe ou colle qui recouvrirait la fiche
+    if (n.hasAttribute && n.hasAttribute('style')) n.setAttribute('style', n.getAttribute('style').replace(/position\s*:\s*(fixed|sticky)/gi, 'position:static'));
+  });
+  DOMPurify.addHook('uponSanitizeElement', (n, d) => {
+    if (d.tagName === 'style') n.textContent = n.textContent.replace(/position\s*:\s*(fixed|sticky)/gi, 'position:static').replace(/@import[^;]*;?/gi, '');
   });
   const brut = marked.parse(md, { gfm: true, breaks: true });
   return DOMPurify.sanitize(brut, {
-    FORBID_TAGS: ['style', 'form', 'input', 'button', 'textarea', 'select', 'iframe', 'object', 'embed', 'svg', 'math', 'video', 'audio', 'link', 'meta'],
-    FORBID_ATTR: ['style', 'class', 'id'],
+    ADD_TAGS: ['style', 'center', 'font'],
+    ADD_ATTR: ['target', 'align', 'color', 'size'],
+    FORBID_TAGS: ['script', 'form', 'input', 'button', 'textarea', 'select', 'iframe', 'frame', 'object', 'embed', 'math', 'link', 'meta', 'base'],
     ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|#)/i,
+    FORCE_BODY: true,
   });
+}
+function cadreDescription(md) {
+  const boite = $('desc');
+  if (!md || !md.trim()) { boite.innerHTML = '<p class="vide">' + esc(T[langue].pasdesc) + '</p>'; return; }
+  const clair = document.documentElement.dataset.theme === 'light';
+  const base = '<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><style>'
+    + 'html,body{margin:0;background:transparent;color:' + (clair ? '#6b5a45' : '#b9ab98') + ';font:15px/1.6 Inter,system-ui,sans-serif;overflow:hidden;overflow-wrap:anywhere}'
+    + 'h1,h2,h3,h4,strong,b{color:' + (clair ? '#221b10' : '#f7f1e8') + '}h1,h2{font-size:22px;margin:6px 0 10px}h3,h4{font-size:17px;margin:16px 0 6px}'
+    + 'a{color:' + (clair ? '#b35c00' : '#ff9d1b') + '}img{max-width:100%;height:auto;border-radius:10px}'
+    + 'blockquote{border-left:3px solid #ff9d1b;margin:12px 0;padding:6px 14px;background:rgba(255,157,27,.1);border-radius:0 10px 10px 0}'
+    + 'code{font-family:ui-monospace,monospace;background:rgba(127,127,127,.15);padding:1px 6px;border-radius:6px}hr{border:0;border-top:1px solid rgba(127,127,127,.25);margin:16px 0}'
+    + 'ul,ol{padding-left:22px}table{border-collapse:collapse;max-width:100%}td,th{border:1px solid rgba(127,127,127,.25);padding:6px 10px}'
+    + '</style></head><body>' + descriptionPropre(md) + '</body></html>';
+  const f = document.createElement('iframe');
+  f.setAttribute('sandbox', 'allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+  f.setAttribute('title', 'Description');
+  f.setAttribute('referrerpolicy', 'no-referrer');
+  f.style.cssText = 'width:100%;border:0;display:block;min-height:60px';
+  f.srcdoc = base;
+  const ajuster = () => { try { const d = f.contentDocument; if (d && d.documentElement) f.style.height = Math.ceil(d.documentElement.scrollHeight) + 'px'; } catch (e) {} };
+  f.addEventListener('load', () => {
+    ajuster();
+    try {
+      new ResizeObserver(ajuster).observe(f.contentDocument.body);
+      f.contentDocument.querySelectorAll('img').forEach((i) => i.addEventListener('load', ajuster));
+    } catch (e) {}
+  });
+  boite.innerHTML = '';
+  boite.appendChild(f);
 }
 
 function rendre() {
@@ -208,7 +249,7 @@ function rendre() {
     + (P.similaires && P.similaires.length ? '<div class="box"><h4>' + esc(t.similaires) + '</h4>' + P.similaires.map((s) => '<a class="mini" href="/s/' + encodeURIComponent(s.slug) + '">' + icone(s, 42) + '<div><b>' + esc(s.nom) + '</b><span>' + nb(s.membres, langue) + ' ' + t.membres + ' · ' + esc(ACT_L[langue][s.activite] || '') + '</span></div></a>').join('') + '</div>' : '')
     + '<div class="box" id="box-sig" hidden><h4>' + esc(t.signaler) + '</h4><form class="sig" id="f-sig"><select id="motif">' + Object.entries(t.motifs).map(([k, v]) => '<option value="' + k + '">' + esc(v) + '</option>').join('') + '</select><textarea id="details" rows="3" maxlength="500" placeholder="' + esc(t.details) + '"></textarea><button class="btn-g" type="submit">' + esc(t.envoyer) + '</button><p id="sig-msg" style="font-size:13px"></p></form></div>'
     + '</aside></div>';
-  $('desc').innerHTML = descriptionHtml(P.long);
+  cadreDescription(P.long);
   if (P.banniere) { const b = $('ban'); b.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.25)),url("' + P.banniere.replace(/["\\]/g, '') + '")'; }
 }
 document.addEventListener('click', (e) => {
