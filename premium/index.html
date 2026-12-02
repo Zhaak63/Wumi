@@ -71,6 +71,13 @@ section.bloc{padding:56px 0}
 .vue p{color:var(--muted);font-size:14.5px;margin-top:12px;text-align:center}
 
 /* AVANT / APRES */
+.nav-an{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line-2);background:#17120c;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);transform:rotate(-1.2deg);transition:transform .3s}
+.nav-an:hover{transform:rotate(0) translateY(-3px)}
+.nav-an .bar{display:flex;gap:6px;align-items:center;padding:9px 12px}
+.nav-an .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.nav-an .bar i+i{background:#febc2e}.nav-an .bar i+i+i{background:#28c840}
+.nav-an .bar em{font:600 12px Inter,sans-serif;font-style:normal;color:#b9ab98;background:rgba(255,255,255,.07);padding:3px 12px;border-radius:99px;margin-left:10px}
+.nav-an img{display:block;width:100%;height:auto}
+#annuaire .tete a{color:var(--blue)}
 .duo{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}.duo.egal{grid-template-columns:1fr 1fr}
 .compare{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.7);user-select:none;touch-action:none;aspect-ratio:934/300;background:#000}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -174,7 +181,7 @@ const THEMES = [
 const T = {
   fr: {
     eyebrow: 'Wumi Premium', titre: 'Ton serveur,<br><span class="serif grad">en version premium.</span>',
-    sous: 'Des cartes qui ne ressemblent à aucune autre, ton propre fond partout, et un Wumi qui porte le nom et la tête de ton serveur. Tout le reste de Wumi reste gratuit.',
+    sous: 'Des cartes qui ne ressemblent à aucune autre, ton propre fond partout, un Wumi qui porte le nom et la tête de ton serveur, et une page d\'annuaire qui sort du lot. Tout le reste de Wumi reste gratuit.',
     mois: '/ mois par serveur', essai7: '7 jours offerts',
     cta1: 'Essayer gratuitement', cta2: "S'abonner dans Discord",
     rassure: ['Sans engagement', 'Payé via Discord', 'Rien ne casse si tu arrêtes'],
@@ -190,18 +197,22 @@ const T = {
     bot_sous: 'Son nom, son avatar, sa bannière et sa bio, rien que sur ton serveur. Tes membres voient « Night Owl », les autres serveurs voient toujours Wumi.',
     bot_liste: ['<b>Nom et avatar</b> personnalisés avec <code>/gestion premium bot</code>.', '<b>Bannière et bio</b> pour son profil.', '<b>Retour à Wumi</b> en un clic, quand tu veux.'],
     av: 'Wumi de base', ap: 'Ton Wumi', bio_a: 'Le bot Discord tout-en-un 🧡', bio_b: 'Le gardien officiel des Night Owls 🌙', apropos: 'À PROPOS DE MOI',
+    an_tag: 'Annuaire', an_titre: 'Ta page d\'annuaire, <span class="serif grad">qui sort du lot.</span>',
+    an_sous: 'Sur <a href="/serveurs/">wumi.fr/serveurs</a>, ta page prend tes couleurs et se remplit de ce qui fait vivre ton serveur. Tout se règle depuis le tableau de bord, avec un aperçu en direct.',
+    an_liste: ['<b>Ton style</b> : couleur d\'accent, fond en dégradé ou en image, bannière perso.', '<b>Ton contenu</b> : galerie de 6 images, vidéo YouTube, 6 liens (site, Twitch, TikTok…) et ton staff.', '<b>Plus de visibilité</b> : badge ⭐ Premium, place <b>À la une</b> en haut de l\'annuaire et lien court <code>wumi.fr/s/abc</code>.'],
+    an_voir: 'Voir l\'annuaire',
     cmp_tag: 'Comparer', cmp_titre: 'Tout le gratuit reste <span class="serif grad">gratuit.</span>',
     cmp_sous: 'Le premium ajoute des bonus, il ne retire rien. Musique, niveaux, cartes, tickets, modération : tout marche sans payer.',
-    lignes: [['Toutes les fonctions de Wumi', 1, 1], ['Thèmes de carte', '7', '11'], ['Fond personnalisé sur les cartes', 0, 1], ['Wumi à ton image (nom, avatar, bannière, bio)', 0, 1], ['Giveaways en même temps', '5', '25'], ['Tickets ouverts par membre', '3', '10'], ['Alertes Twitch, YouTube, TikTok, Instagram, RSS', '10', '30'], ['Copies de la structure du serveur', '10', '30']],
+    lignes: [['Toutes les fonctions de Wumi', 1, 1], ['Thèmes de carte', '7', '11'], ['Fond personnalisé sur les cartes', 0, 1], ['Wumi à ton image (nom, avatar, bannière, bio)', 0, 1], ['Fiche dans l\'annuaire, /bump et statistiques', 1, 1], ['Page d\'annuaire personnalisée (couleur, fond, bannière, galerie, vidéo, liens, staff)', 0, 1], ['Badge Premium et place « À la une » dans l\'annuaire', 0, 1], ['Lien court wumi.fr/s/abc (3 à 5 lettres)', 0, 1], ['Giveaways en même temps', '5', '25'], ['Tickets ouverts par membre', '3', '10'], ['Alertes Twitch, YouTube, TikTok, Instagram, RSS', '10', '30'], ['Copies de la structure du serveur', '10', '30']],
     et_tag: 'Comment ça marche', et_titre: 'Prêt en <span class="serif grad">30 secondes.</span>',
-    etapes: [['Lance l\'essai', 'Tape <code>/gestion premium essai</code> sur ton serveur : 7 jours de premium, offerts une fois par serveur.'], ['Personnalise', 'Choisis un thème avec <code>/theme</code>, ajoute ton fond, renomme Wumi. Tout le serveur en profite.'], ['Garde-le si tu aimes', 'Abonne-toi depuis <code>/premium info</code> ou la page de Wumi dans Discord. Sinon, rien à faire.']],
+    etapes: [['Lance l\'essai', 'Tape <code>/gestion premium essai</code> sur ton serveur : 7 jours de premium, offerts une fois par serveur.'], ['Personnalise', 'Choisis un thème avec <code>/theme</code>, ajoute ton fond, renomme Wumi et habille ta page d\'annuaire depuis le tableau de bord. Tout le serveur en profite.'], ['Garde-le si tu aimes', 'Abonne-toi depuis <code>/premium info</code> ou la page de Wumi dans Discord. Sinon, rien à faire.']],
     faq_titre: 'Questions <span class="serif grad">fréquentes</span>',
-    faq: [['Le premium est pour moi ou pour tout le serveur ?', 'Pour tout le serveur. Un seul abonnement, et tous les membres profitent des thèmes, du fond et du Wumi personnalisé.'], ['Comment se passe le paiement ?', 'Directement dans Discord, comme n\'importe quel abonnement d\'application. Wumi ne voit jamais tes informations bancaires.'], ['Et si j\'arrête ?', 'Rien ne casse. Les membres reviennent au thème de base, les cartes reprennent le décor de Wumi et le bot reprend son nom.'], ['L\'essai gratuit m\'engage à quelque chose ?', 'Non. Il dure 7 jours, une seule fois par serveur, et s\'arrête tout seul. Aucun moyen de paiement n\'est demandé.'], ['Pourquoi payer si tout est gratuit ?', 'Pour personnaliser ton serveur, et pour soutenir Wumi : le premium paie le serveur qui fait tourner le bot et les nouveautés pour tout le monde.']],
+    faq: [['Le premium est pour moi ou pour tout le serveur ?', 'Pour tout le serveur. Un seul abonnement, et tous les membres profitent des thèmes, du fond et du Wumi personnalisé.'], ['Comment se passe le paiement ?', 'Directement dans Discord, comme n\'importe quel abonnement d\'application. Wumi ne voit jamais tes informations bancaires.'], ['Et si j\'arrête ?', 'Rien ne casse. Les membres reviennent au thème de base, les cartes reprennent le décor de Wumi, le bot reprend son nom et ta page d\'annuaire redevient simple. Tes réglages sont gardés pour quand tu reviens.'], ['L\'essai gratuit m\'engage à quelque chose ?', 'Non. Il dure 7 jours, une seule fois par serveur, et s\'arrête tout seul. Aucun moyen de paiement n\'est demandé.'], ['Pourquoi payer si tout est gratuit ?', 'Pour personnaliser ton serveur, et pour soutenir Wumi : le premium paie le serveur qui fait tourner le bot et les nouveautés pour tout le monde.']],
     fin_titre: 'Prêt à passer <span class="serif grad">premium ?</span>', fin_sous: 'Essaie 7 jours gratuitement. Si ça ne te plaît pas, tu n\'as rien à faire.', ajouter: 'Ajouter Wumi',
   },
   en: {
     eyebrow: 'Wumi Premium', titre: 'Your server,<br><span class="serif grad">the premium way.</span>',
-    sous: 'Cards that look like no one else\'s, your own background everywhere, and a Wumi with your server\'s name and face. Everything else in Wumi stays free.',
+    sous: 'Cards that look like no one else\'s, your own background everywhere, a Wumi with your server\'s name and face, and a directory page that stands out. Everything else in Wumi stays free.',
     mois: '/ month per server', essai7: '7 days free',
     cta1: 'Try it free', cta2: 'Subscribe in Discord',
     rassure: ['Cancel anytime', 'Paid through Discord', 'Nothing breaks if you stop'],
@@ -217,13 +228,17 @@ const T = {
     bot_sous: 'Its own name, avatar, banner and bio, on your server only. Your members see "Night Owl", other servers still see Wumi.',
     bot_liste: ['<b>Name and avatar</b> set with <code>/manage premium bot</code>.', '<b>Banner and bio</b> for its profile.', '<b>Back to Wumi</b> in one click, anytime.'],
     av: 'Default Wumi', ap: 'Your Wumi', bio_a: 'The all-in-one Discord bot 🧡', bio_b: 'The official guardian of the Night Owls 🌙', apropos: 'ABOUT ME',
+    an_tag: 'Directory', an_titre: 'A directory page <span class="serif grad">that stands out.</span>',
+    an_sous: 'On <a href="/serveurs/">wumi.fr/serveurs</a>, your page takes your colors and fills up with what makes your server alive. Everything is set from the dashboard, with a live preview.',
+    an_liste: ['<b>Your style</b>: accent color, gradient or image background, custom banner.', '<b>Your content</b>: 6-image gallery, a YouTube video, 6 links (website, Twitch, TikTok…) and your staff.', '<b>More visibility</b>: ⭐ Premium badge, a <b>Featured</b> spot at the top of the directory and a short link <code>wumi.fr/s/abc</code>.'],
+    an_voir: 'See the directory',
     cmp_tag: 'Compare', cmp_titre: 'Everything free <span class="serif grad">stays free.</span>',
     cmp_sous: 'Premium adds extras, it never takes anything away. Music, levels, cards, tickets, moderation: it all works without paying.',
-    lignes: [['Every Wumi feature', 1, 1], ['Card themes', '7', '11'], ['Custom background on cards', 0, 1], ['Wumi in your style (name, avatar, banner, bio)', 0, 1], ['Giveaways at once', '5', '25'], ['Open tickets per member', '3', '10'], ['Twitch, YouTube, TikTok, Instagram, RSS alerts', '10', '30'], ['Server snapshots', '10', '30']],
+    lignes: [['Every Wumi feature', 1, 1], ['Card themes', '7', '11'], ['Custom background on cards', 0, 1], ['Wumi in your style (name, avatar, banner, bio)', 0, 1], ['Directory listing, /bump and statistics', 1, 1], ['Custom directory page (color, background, banner, gallery, video, links, staff)', 0, 1], ['Premium badge and « Featured » spot in the directory', 0, 1], ['Short link wumi.fr/s/abc (3 to 5 letters)', 0, 1], ['Giveaways at once', '5', '25'], ['Open tickets per member', '3', '10'], ['Twitch, YouTube, TikTok, Instagram, RSS alerts', '10', '30'], ['Server snapshots', '10', '30']],
     et_tag: 'How it works', et_titre: 'Ready in <span class="serif grad">30 seconds.</span>',
-    etapes: [['Start the trial', 'Type <code>/manage premium trial</code> in your server: 7 days of premium, once per server.'], ['Make it yours', 'Pick a theme with <code>/theme</code>, add your background, rename Wumi. The whole server benefits.'], ['Keep it if you like it', 'Subscribe from <code>/premium info</code> or Wumi\'s page in Discord. Otherwise, nothing to do.']],
+    etapes: [['Start the trial', 'Type <code>/manage premium trial</code> in your server: 7 days of premium, once per server.'], ['Make it yours', 'Pick a theme with <code>/theme</code>, add your background, rename Wumi and dress up your directory page from the dashboard. The whole server benefits.'], ['Keep it if you like it', 'Subscribe from <code>/premium info</code> or Wumi\'s page in Discord. Otherwise, nothing to do.']],
     faq_titre: 'Frequently <span class="serif grad">asked</span>',
-    faq: [['Is premium for me or for the whole server?', 'For the whole server. One subscription, and every member gets the themes, the background and the custom Wumi.'], ['How does payment work?', 'Right inside Discord, like any app subscription. Wumi never sees your payment details.'], ['What if I stop?', 'Nothing breaks. Members go back to the base theme, cards get Wumi\'s scenery back and the bot gets its name back.'], ['Does the free trial commit me to anything?', 'No. It lasts 7 days, once per server, and ends on its own. No payment method is asked.'], ['Why pay if everything is free?', 'To make your server unique, and to support Wumi: premium pays for the server that runs the bot and for new features for everyone.']],
+    faq: [['Is premium for me or for the whole server?', 'For the whole server. One subscription, and every member gets the themes, the background and the custom Wumi.'], ['How does payment work?', 'Right inside Discord, like any app subscription. Wumi never sees your payment details.'], ['What if I stop?', 'Nothing breaks. Members go back to the base theme, cards get Wumi\'s scenery back, the bot gets its name back and your directory page goes back to simple. Your settings are kept for when you return.'], ['Does the free trial commit me to anything?', 'No. It lasts 7 days, once per server, and ends on its own. No payment method is asked.'], ['Why pay if everything is free?', 'To make your server unique, and to support Wumi: premium pays for the server that runs the bot and for new features for everyone.']],
     fin_titre: 'Ready to go <span class="serif grad">premium?</span>', fin_sous: 'Try it free for 7 days. If you don\'t like it, there\'s nothing to do.', ajouter: 'Add Wumi',
   },
 };
@@ -291,6 +306,13 @@ function rendre() {
         </div>
         <div class="bascule"><button type="button" data-profil="a" class="on">${t.av}</button><button type="button" data-profil="b">${t.ap}</button></div>
       </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="annuaire">
+    <div class="duo">
+      <a class="nav-an" href="/serveurs/"><span class="bar"><i></i><i></i><i></i><em>wumi.fr/s/wumi-hangout</em></span><img src="../assets/premium/annuaire-${langue}.webp" alt="" loading="lazy" width="1240" height="720"></a>
+      <div class="tete" style="margin:0"><span class="tag">${t.an_tag}</span><h2>${t.an_titre}</h2><p>${t.an_sous}</p><ul class="liste" style="margin-top:18px">${t.an_liste.map((x) => '<li><span>' + x + '</span></li>').join('')}</ul><div class="btns" style="margin-top:20px"><a class="btn" href="/serveurs/">${t.an_voir} →</a></div></div>
     </div>
   </section>
 
