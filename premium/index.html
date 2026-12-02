@@ -71,6 +71,9 @@ section.bloc{padding:56px 0}
 .vue p{color:var(--muted);font-size:14.5px;margin-top:12px;text-align:center}
 
 /* AVANT / APRES */
+.fdr{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:16px;border:1px solid rgba(255,190,80,.45);background:linear-gradient(120deg,rgba(255,211,107,.12),rgba(255,157,27,.06));font-size:14.5px;color:var(--muted)}
+.fdr b{color:var(--text)}.fdr .px{font-size:20px;font-weight:800;color:var(--text)}
+.fdr .jauge{flex:1 1 140px;height:6px;border-radius:99px;background:var(--line-2);overflow:hidden}.fdr .jauge i{display:block;height:100%;background:linear-gradient(90deg,#ffd36b,#ff9d1b)}
 .nav-an{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line-2);background:#17120c;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);transform:rotate(-1.2deg);transition:transform .3s}
 .nav-an:hover{transform:rotate(0) translateY(-3px)}
 .nav-an .bar{display:flex;gap:6px;align-items:center;padding:9px 12px}
@@ -184,6 +187,7 @@ const T = {
     sous: 'Des cartes qui ne ressemblent à aucune autre, ton propre fond partout, un Wumi qui porte le nom et la tête de ton serveur, et une page d\'annuaire qui sort du lot. Tout le reste de Wumi reste gratuit.',
     mois: '/ mois par serveur', essai7: '7 jours offerts',
     cta1: 'Essayer gratuitement', cta2: "S'abonner dans Discord",
+    fdr: '🏅 <b>Édition Fondateur</b> · le premium <b>à vie</b> pour ton serveur, payé une fois', fdr_px: '79 $', fdr_n: (n, t) => '<b>' + n + '</b> places restantes sur ' + t, fdr_fin: 'Édition Fondateur complète, merci 🧡',
     rassure: ['Sans engagement', 'Payé via Discord', 'Rien ne casse si tu arrêtes'],
     th_tag: 'Exclusif', th_titre: '4 thèmes de carte <span class="serif grad">rien que pour vous.</span>',
     th_sous: 'Aurore, Néon, Sakura et Émeraude débloqués pour <b>tous les membres</b> du serveur. Chacun choisit le sien avec <code>/theme</code>.',
@@ -207,7 +211,7 @@ const T = {
     et_tag: 'Comment ça marche', et_titre: 'Prêt en <span class="serif grad">30 secondes.</span>',
     etapes: [['Lance l\'essai', 'Tape <code>/gestion premium essai</code> sur ton serveur : 7 jours de premium, offerts une fois par serveur.'], ['Personnalise', 'Choisis un thème avec <code>/theme</code>, ajoute ton fond, renomme Wumi et habille ta page d\'annuaire depuis le tableau de bord. Tout le serveur en profite.'], ['Garde-le si tu aimes', 'Abonne-toi depuis <code>/premium info</code> ou la page de Wumi dans Discord. Sinon, rien à faire.']],
     faq_titre: 'Questions <span class="serif grad">fréquentes</span>',
-    faq: [['Le premium est pour moi ou pour tout le serveur ?', 'Pour tout le serveur. Un seul abonnement, et tous les membres profitent des thèmes, du fond et du Wumi personnalisé.'], ['Comment se passe le paiement ?', 'Directement dans Discord, comme n\'importe quel abonnement d\'application. Wumi ne voit jamais tes informations bancaires.'], ['Et si j\'arrête ?', 'Rien ne casse. Les membres reviennent au thème de base, les cartes reprennent le décor de Wumi, le bot reprend son nom et ta page d\'annuaire redevient simple. Tes réglages sont gardés pour quand tu reviens.'], ['L\'essai gratuit m\'engage à quelque chose ?', 'Non. Il dure 7 jours, une seule fois par serveur, et s\'arrête tout seul. Aucun moyen de paiement n\'est demandé.'], ['Pourquoi payer si tout est gratuit ?', 'Pour personnaliser ton serveur, et pour soutenir Wumi : le premium paie le serveur qui fait tourner le bot et les nouveautés pour tout le monde.']],
+    faq: [['Le premium est pour moi ou pour tout le serveur ?', 'Pour tout le serveur. Un seul abonnement, et tous les membres profitent des thèmes, du fond et du Wumi personnalisé.'], ['Comment se passe le paiement ?', 'Directement dans Discord, comme n\'importe quel abonnement d\'application. Wumi ne voit jamais tes informations bancaires.'], ['Et si j\'arrête ?', 'Rien ne casse. Les membres reviennent au thème de base, les cartes reprennent le décor de Wumi, le bot reprend son nom et ta page d\'annuaire redevient simple. Tes réglages sont gardés pour quand tu reviens.'], ['C\'est quoi l\'édition Fondateur ?', 'Le premium à vie pour un serveur, payé une seule fois (79 $), réservé aux 100 premiers. Ton serveur garde tout le premium tant que Wumi existe, avec un badge 🏅 Fondateur dans l\'annuaire. Après l\'achat, tape <code>/gestion premium a-vie</code> sur ton serveur ; tu peux le déplacer une fois vers un autre serveur.'], ['L\'essai gratuit m\'engage à quelque chose ?', 'Non. Il dure 7 jours, une seule fois par serveur, et s\'arrête tout seul. Aucun moyen de paiement n\'est demandé.'], ['Pourquoi payer si tout est gratuit ?', 'Pour personnaliser ton serveur, et pour soutenir Wumi : le premium paie le serveur qui fait tourner le bot et les nouveautés pour tout le monde.']],
     fin_titre: 'Prêt à passer <span class="serif grad">premium ?</span>', fin_sous: 'Essaie 7 jours gratuitement. Si ça ne te plaît pas, tu n\'as rien à faire.', ajouter: 'Ajouter Wumi',
   },
   en: {
@@ -215,6 +219,7 @@ const T = {
     sous: 'Cards that look like no one else\'s, your own background everywhere, a Wumi with your server\'s name and face, and a directory page that stands out. Everything else in Wumi stays free.',
     mois: '/ month per server', essai7: '7 days free',
     cta1: 'Try it free', cta2: 'Subscribe in Discord',
+    fdr: '🏅 <b>Founder edition</b> · <b>lifetime</b> premium for your server, paid once', fdr_px: '$79', fdr_n: (n, t) => '<b>' + n + '</b> of ' + t + ' spots left', fdr_fin: 'The Founder edition is sold out, thank you 🧡',
     rassure: ['Cancel anytime', 'Paid through Discord', 'Nothing breaks if you stop'],
     th_tag: 'Exclusive', th_titre: '4 card themes <span class="serif grad">just for you.</span>',
     th_sous: 'Aurora, Neon, Sakura and Emerald unlocked for <b>every member</b> of the server. Everyone picks theirs with <code>/theme</code>.',
@@ -238,7 +243,7 @@ const T = {
     et_tag: 'How it works', et_titre: 'Ready in <span class="serif grad">30 seconds.</span>',
     etapes: [['Start the trial', 'Type <code>/manage premium trial</code> in your server: 7 days of premium, once per server.'], ['Make it yours', 'Pick a theme with <code>/theme</code>, add your background, rename Wumi and dress up your directory page from the dashboard. The whole server benefits.'], ['Keep it if you like it', 'Subscribe from <code>/premium info</code> or Wumi\'s page in Discord. Otherwise, nothing to do.']],
     faq_titre: 'Frequently <span class="serif grad">asked</span>',
-    faq: [['Is premium for me or for the whole server?', 'For the whole server. One subscription, and every member gets the themes, the background and the custom Wumi.'], ['How does payment work?', 'Right inside Discord, like any app subscription. Wumi never sees your payment details.'], ['What if I stop?', 'Nothing breaks. Members go back to the base theme, cards get Wumi\'s scenery back, the bot gets its name back and your directory page goes back to simple. Your settings are kept for when you return.'], ['Does the free trial commit me to anything?', 'No. It lasts 7 days, once per server, and ends on its own. No payment method is asked.'], ['Why pay if everything is free?', 'To make your server unique, and to support Wumi: premium pays for the server that runs the bot and for new features for everyone.']],
+    faq: [['Is premium for me or for the whole server?', 'For the whole server. One subscription, and every member gets the themes, the background and the custom Wumi.'], ['How does payment work?', 'Right inside Discord, like any app subscription. Wumi never sees your payment details.'], ['What if I stop?', 'Nothing breaks. Members go back to the base theme, cards get Wumi\'s scenery back, the bot gets its name back and your directory page goes back to simple. Your settings are kept for when you return.'], ['What is the Founder edition?', 'Lifetime premium for one server, paid once ($79), for the first 100 only. Your server keeps all of premium for as long as Wumi exists, with a 🏅 Founder badge in the directory. After buying, type <code>/manage premium lifetime</code> in your server; you can move it once to another server.'], ['Does the free trial commit me to anything?', 'No. It lasts 7 days, once per server, and ends on its own. No payment method is asked.'], ['Why pay if everything is free?', 'To make your server unique, and to support Wumi: premium pays for the server that runs the bot and for new features for everyone.']],
     fin_titre: 'Ready to go <span class="serif grad">premium?</span>', fin_sous: 'Try it free for 7 days. If you don\'t like it, there\'s nothing to do.', ajouter: 'Add Wumi',
   },
 };
@@ -260,6 +265,7 @@ function rendre() {
       <h1>${t.titre}</h1>
       <p class="sous">${t.sous}</p>
       <div class="prix"><b>${langue === 'fr' ? '3,99 $' : '$3.99'}</b><small>${t.mois}</small><em>${t.essai7}</em></div>
+      <div class="fdr" id="fdr" hidden><span>${t.fdr}</span><span class="px">${t.fdr_px}</span><span class="jauge"><i id="fdr-j" style="width:0"></i></span><span id="fdr-n"></span></div>
       <div class="btns"><a class="btn p" href="#etapes">✨ ${t.cta1}</a><a class="btn" href="${DISCORD}">${t.cta2}</a></div>
       <div class="rassure">${t.rassure.map((x) => '<span>' + x + '</span>').join('')}</div>
     </div>
@@ -375,6 +381,19 @@ auto = setInterval(() => { bascule = !bascule; profil(bascule); }, 3200);
 // Precharge les cartes des themes
 ['wumi', 'aurore', 'neon', 'sakura', 'emeraude'].forEach((k) => { const i = new Image(); i.src = img(k); });
 </script>
-<script>document.addEventListener('click',function(e){var b=e.target.closest('.theme');if(!b)return;var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('wumi-theme',t)}catch(_){}});</script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('.theme');if(!b)return;var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('wumi-theme',t)}catch(_){}});
+// 3.8 : l'edition Fondateur, affichee seulement quand elle est en vente.
+let FDR = null;
+function fondateur() {
+  const b = document.getElementById('fdr');
+  if (!b || !FDR || !FDR.actif) return;
+  const t = T[langue];
+  b.hidden = false;
+  document.getElementById('fdr-j').style.width = Math.round((FDR.prises / FDR.total) * 100) + '%';
+  document.getElementById('fdr-n').innerHTML = FDR.restantes > 0 ? t.fdr_n(FDR.restantes, FDR.total) : t.fdr_fin;
+}
+fetch('https://serveurhp63114.tail284a6e.ts.net/api/annuaire/fondateur').then((r) => r.ok ? r.json() : null).then((d) => { FDR = d; fondateur(); }).catch(() => {});
+new MutationObserver(fondateur).observe(document.getElementById('page'), { childList: true });
+</script>
 </body>
 </html>

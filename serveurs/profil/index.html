@@ -286,7 +286,7 @@ function rendre() {
   $('page').innerHTML =
     '<p style="padding:14px 0 10px"><a href="/serveurs/?lang=' + langue + '" style="color:var(--muted);font-size:14px">' + esc(t.retour) + '</a></p>'
     + '<div class="ban" id="ban"></div>'
-    + '<div class="ph">' + icone(P, 108) + '<div><h1>' + esc(P.nom) + (P.premium ? '<span class="prb">⭐ Premium</span>' : '') + '</h1><div class="vanity">wumi.fr/s/' + esc(P.slug) + '</div><div class="tags">' + P.tags.map((x) => '<a href="' + lienTag(x) + '">' + esc(TAGS_L[langue][x] || x) + '</a>').join('') + '<a>' + esc(LANGUES_L[langue][P.langue] || P.langue) + '</a></div></div>'
+    + '<div class="ph">' + icone(P, 108) + '<div><h1>' + esc(P.nom) + (P.fondateur ? '<span class="prb">🏅 ' + (langue === 'fr' ? 'Fondateur' : 'Founder') + '</span>' : P.premium ? '<span class="prb">⭐ Premium</span>' : '') + '</h1><div class="vanity">wumi.fr/s/' + esc(P.slug) + '</div><div class="tags">' + P.tags.map((x) => '<a href="' + lienTag(x) + '">' + esc(TAGS_L[langue][x] || x) + '</a>').join('') + '<a>' + esc(LANGUES_L[langue][P.langue] || P.langue) + '</a></div></div>'
     + '<div class="acts">' + (P.invite ? '<a class="btn-p" id="b-rej" href="' + esc(P.invite) + '" target="_blank" rel="noopener">' + esc(t.rejoindre) + '</a>' : '') + '<button class="btn-g" id="b-sig">' + esc(t.signaler) + '</button></div></div>'
     + '<div class="pg"><div style="display:grid;gap:16px;align-content:start">'
     + '<div class="box stats"><div class="st"><b>' + nb(P.membres, langue) + '</b><span>' + t.membres + '</span></div>'
