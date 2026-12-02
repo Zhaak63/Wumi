@@ -35,7 +35,7 @@
       fonc: 'Fonctionnalités', premium: 'Premium', docs: 'Docs', statut: 'Statut', support: 'Support', ajouter: 'Ajouter à Discord',
       slogan: 'Le petit compagnon tout-en-un de ton serveur Discord.',
       cols: [
-        ['Fonctions', [['Musique', '/fonctionnalites/?lang=fr#musique'], ['Bienvenue', '/fonctionnalites/?lang=fr#bienvenue'], ['Niveaux', '/fonctionnalites/?lang=fr#niveaux'], ['Cartes', '/fonctionnalites/?lang=fr#cartes'], ['Tickets & FAQ', '/fonctionnalites/?lang=fr#tickets'], ['Alertes live', '/fonctionnalites/?lang=fr#annonces'], ['Modération', '/fonctionnalites/?lang=fr#moderation']]],
+        ['Fonctions', [['Musique', '/fonctionnalites/?lang=fr#musique'], ['Bienvenue', '/fonctionnalites/?lang=fr#bienvenue'], ['Niveaux', '/fonctionnalites/?lang=fr#niveaux'], ['Cartes', '/cartes/?lang=fr'], ['Tickets & FAQ', '/fonctionnalites/?lang=fr#tickets'], ['Alertes live', '/fonctionnalites/?lang=fr#annonces'], ['Modération', '/fonctionnalites/?lang=fr#moderation']]],
         ['Produit', [['Fonctionnalités', '/fonctionnalites/?lang=fr'], ['Nouveautés', '/nouveautes/?lang=fr'], ['Commandes', '/commandes/?lang=fr'], ['Premium', '/premium/?lang=fr'], ['Dashboard', '/dashboard/'], ['Inviter le bot', INVITE]]],
         ['Ressources', [['Docs', '/commandes/?lang=fr'], ['Serveur support', SUPPORT], ['Statut', '/statut/']]],
         ['Légal', [['Mentions légales', '/fr/mentions-legales.html'], ["Conditions d'utilisation", '/fr/conditions.html'], ['Confidentialité', '/fr/confidentialite.html'], ['Remboursement', '/fr/remboursement.html'], ["Droits d'auteur", '/fr/droits-auteur.html']]],
@@ -46,7 +46,7 @@
       fonc: 'Features', premium: 'Premium', docs: 'Docs', statut: 'Status', support: 'Support', ajouter: 'Add to Discord',
       slogan: 'The little all-in-one companion for your Discord server.',
       cols: [
-        ['Features', [['Music', '/fonctionnalites/?lang=en#musique'], ['Welcome', '/fonctionnalites/?lang=en#bienvenue'], ['Levels', '/fonctionnalites/?lang=en#niveaux'], ['Cards', '/fonctionnalites/?lang=en#cartes'], ['Tickets & FAQ', '/fonctionnalites/?lang=en#tickets'], ['Live alerts', '/fonctionnalites/?lang=en#annonces'], ['Moderation', '/fonctionnalites/?lang=en#moderation']]],
+        ['Features', [['Music', '/fonctionnalites/?lang=en#musique'], ['Welcome', '/fonctionnalites/?lang=en#bienvenue'], ['Levels', '/fonctionnalites/?lang=en#niveaux'], ['Cards', '/cartes/?lang=en'], ['Tickets & FAQ', '/fonctionnalites/?lang=en#tickets'], ['Live alerts', '/fonctionnalites/?lang=en#annonces'], ['Moderation', '/fonctionnalites/?lang=en#moderation']]],
         ['Product', [['Features', '/fonctionnalites/?lang=en'], ["What's new", '/nouveautes/?lang=en'], ['Commands', '/commandes/?lang=en'], ['Premium', '/premium/?lang=en'], ['Dashboard', '/dashboard/'], ['Invite the bot', INVITE]]],
         ['Resources', [['Docs', '/commandes/?lang=en'], ['Support server', SUPPORT], ['Status', '/statut/']]],
         ['Legal', [['Legal notice', '/mentions-legales.html'], ['Terms of Service', '/conditions.html'], ['Privacy', '/confidentialite.html'], ['Refunds', '/remboursement.html'], ['Copyright', '/droits-auteur.html']]],
