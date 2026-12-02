@@ -196,7 +196,7 @@ function cadreDescription(md) {
   if (!md || !md.trim()) { boite.innerHTML = '<p class="vide">' + esc(T[langue].pasdesc) + '</p>'; return; }
   const clair = document.documentElement.dataset.theme === 'light';
   const base = '<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><style>'
-    + 'html,body{margin:0;background:transparent;color:' + (clair ? '#6b5a45' : '#b9ab98') + ';font:15px/1.6 Inter,system-ui,sans-serif;overflow:hidden;overflow-wrap:anywhere}'
+    + ':root{color-scheme:' + (clair ? 'light' : 'dark') + '}html,body{margin:0;background:transparent;color:' + (clair ? '#6b5a45' : '#b9ab98') + ';font:15px/1.6 Inter,system-ui,sans-serif;overflow:hidden;overflow-wrap:anywhere}'
     + 'h1,h2,h3,h4,strong,b{color:' + (clair ? '#221b10' : '#f7f1e8') + '}h1,h2{font-size:22px;margin:6px 0 10px}h3,h4{font-size:17px;margin:16px 0 6px}'
     + 'a{color:' + (clair ? '#b35c00' : '#ff9d1b') + '}img{max-width:100%;height:auto;border-radius:10px}'
     + 'blockquote{border-left:3px solid #ff9d1b;margin:12px 0;padding:6px 14px;background:rgba(255,157,27,.1);border-radius:0 10px 10px 0}'
@@ -236,7 +236,7 @@ function rendre() {
     '<p style="padding:14px 0 10px"><a href="/serveurs/?lang=' + langue + '" style="color:var(--muted);font-size:14px">' + esc(t.retour) + '</a></p>'
     + '<div class="ban" id="ban"></div>'
     + '<div class="ph">' + icone(P, 108) + '<div><h1>' + esc(P.nom) + '</h1><div class="vanity">wumi.fr/s/' + esc(P.slug) + '</div><div class="tags">' + P.tags.map((x) => '<a href="' + lienTag(x) + '">' + esc(TAGS_L[langue][x] || x) + '</a>').join('') + '<a>' + esc(LANGUES_L[langue][P.langue] || P.langue) + '</a></div></div>'
-    + '<div class="acts">' + (P.invite ? '<a class="btn-p" href="' + esc(P.invite) + '" target="_blank" rel="noopener">' + esc(t.rejoindre) + '</a>' : '') + '<button class="btn-g" id="b-sig">' + esc(t.signaler) + '</button></div></div>'
+    + '<div class="acts">' + (P.invite ? '<a class="btn-p" id="b-rej" href="' + esc(P.invite) + '" target="_blank" rel="noopener">' + esc(t.rejoindre) + '</a>' : '') + '<button class="btn-g" id="b-sig">' + esc(t.signaler) + '</button></div></div>'
     + '<div class="pg"><div style="display:grid;gap:16px;align-content:start">'
     + '<div class="box stats"><div class="st"><b>' + nb(P.membres, langue) + '</b><span>' + t.membres + '</span></div>'
     + (P.enligne != null ? '<div class="st"><b style="color:#2fbf71">' + nb(P.enligne, langue) + '</b><span>' + t.enligne + '</span></div>' : '')
@@ -253,6 +253,7 @@ function rendre() {
   if (P.banniere) { const b = $('ban'); b.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.25)),url("' + P.banniere.replace(/["\\]/g, '') + '")'; }
 }
 document.addEventListener('click', (e) => {
+  if (e.target.id === 'b-rej') { try { fetch(API_ANNUAIRE + '/' + encodeURIComponent(slug) + '/clic', { method: 'POST', keepalive: true }); } catch (er) {} return; }
   if (e.target.id === 'b-sig') { const b = $('box-sig'); b.hidden = !b.hidden; if (!b.hidden) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   const b = e.target.closest('[data-lang]');
   if (b) { langue = b.dataset.lang === 'fr' ? 'fr' : 'en'; try { localStorage.setItem('wumi-lang', langue); } catch (er) {} rendre(); }
