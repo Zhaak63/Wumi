@@ -62,6 +62,7 @@ h2 small { color: var(--doux); font-weight: 500; font-size: .9rem; }
 .incident { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--bord); font-size: 15px; }
 .incident:last-child { border-bottom: 0; }
 .incident span { color: var(--doux); }
+.incident .mt { display: block; font-size: 13.5px; color: #ff9d1b; font-weight: 600; margin-top: 2px; }
 .rien { color: var(--doux); margin: 0; }
 footer { text-align: center; color: var(--doux); font-size: 14px; margin-top: 40px; }
 footer a { color: var(--doux); }
@@ -210,13 +211,20 @@ async function charger() {
     return i;
   }));
 
-  const liste = d.incidents || [];
+  // Les coupures (trous dans les releves) ; « incidents » avant la 3.8.4.
+  const liste = Array.isArray(d.coupures) ? d.coupures : Array.isArray(d.incidents) ? d.incidents : [];
   if (liste.length) {
     $('incidents').replaceChildren(...liste.map((x) => {
       const div = document.createElement('div');
       div.className = 'incident';
       const quand = document.createElement('div');
       quand.textContent = df.format(x.debut);
+      if (x.maintenance) {
+        const m = document.createElement('span');
+        m.className = 'mt';
+        m.textContent = `🛠️ ${(EN ? x.maintenance.titre : x.maintenance.titre_fr) || x.maintenance.titre}`;
+        quand.append(m);
+      }
       const combien = document.createElement('span');
       combien.textContent = `${T.duree} ${duree(x.duree)}`;
       div.append(quand, combien);
@@ -250,12 +258,12 @@ setInterval(charger, 60000);
     var cls = fini ? 'fini' : i.type === 'maintenance' ? 'maintenance' : i.impact;
     var meta = i.type === 'maintenance' ? L.maintenance + (i.debut ? ' · ' + L.prevue_le + ' ' + fmt.format(i.debut) + (i.fin ? ' ' + L.jusqu + ' ' + heure.format(i.fin) : '') : '') : L['impact_' + i.impact];
     var lignes = (i.majs || []).map(function (m) {
-      return '<li><b>' + EMO[m.statut] + ' ' + L[m.statut] + '</b>' + esc(m.message) + '<time>' + fmt.format(m.le) + '</time></li>';
+      return '<li><b>' + EMO[m.statut] + ' ' + L[m.statut] + '</b>' + esc((!EN && m.message_fr) || m.message) + '<time>' + fmt.format(m.le) + '</time></li>';
     });
     var corps = fini && lignes.length > 1
       ? '<ol>' + lignes[0] + '</ol><details><summary>' + L.historique + '</summary><ol>' + lignes.slice(1).join('') + '</ol></details>'
       : '<ol>' + lignes.join('') + '</ol>';
-    return '<article class="annonce ' + cls + '"><h3>' + esc(i.titre) + '</h3><div class="meta">' + meta + '</div>' + corps + '</article>';
+    return '<article class="annonce ' + cls + '"><h3>' + esc((!EN && i.titre_fr) || i.titre) + '</h3><div class="meta">' + meta + '</div>' + corps + '</article>';
   }
   function afficher(d) {
     var zone = document.getElementById('annonces');
