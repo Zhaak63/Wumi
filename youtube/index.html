@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi sur YouTube</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="theme-color" content="#ff9d1b">
+<!-- ====================================================================
+     LIEN : mets ici l'adresse de ta chaîne YouTube, entre les guillemets.
+     Tous les liens « YouTube » du site passent par cette page.
+     ==================================================================== -->
+<script>const LIEN = "https://www.youtube.com/@wumifr";
+if (LIEN) location.replace(LIEN);</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#110e0a;--card:#1e1912;--line:rgba(255,255,255,.12);--text:#f7f1e8;--muted:#b9ab98;--blue:#ff9d1b}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(700px 460px at 20% -10%,rgba(74,140,220,.25),transparent 70%),radial-gradient(600px 420px at 90% 0%,rgba(255,190,92,.16),transparent 70%),var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;text-align:center}
+.carte{max-width:440px;padding:40px 32px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.ico{width:72px;height:72px;margin:0 auto 22px;display:grid;place-items:center;border-radius:20px;background:rgba(255,157,27,.12);color:var(--blue)}
+.ico svg{width:34px;height:34px}
+h1{font-size:30px;letter-spacing:-.03em;line-height:1.1}
+h1 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:var(--blue)}
+p{color:var(--muted);margin-top:12px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+a{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+a.p{background:var(--blue);border-color:var(--blue);color:#110e0a}
+</style>
+</head><body>
+<div class="carte">
+  <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+  <h1>On t'emmène sur <em>YouTube</em>…</h1>
+  <p>Si rien ne se passe, cherche @wumifr sur YouTube.</p>
+  <div class="btns"><a class="p" href="/">← wumi.fr</a><a href="/tiktok/">TikTok</a><a href="/youtube/">YouTube</a><a href="/discord/">Discord</a></div>
+</div>
+</body></html>
